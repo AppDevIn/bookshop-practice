@@ -1,4 +1,5 @@
 import { StockBadge } from "../../components/StockBadge";
+import { formatPrice } from "../../lib/format";
 import type { Book } from "../../types";
 
 export type BookTableProps = {
@@ -20,7 +21,7 @@ export function BookTable({ books }: BookTableProps) {
         {books.map((book) => (
           <tr key={book.id}>
             <td>{book.title}</td>
-            <td className="right">{book.price}</td>
+            <td className="right">{formatPrice(book.price)}</td>
             <td className="right">{book.stock}</td>
             <td>
               <StockBadge stock={book.stock} />

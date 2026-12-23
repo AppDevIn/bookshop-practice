@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { vi } from "vitest";
+import { type MockInstance, vi } from "vitest";
 
 import { graphqlClient } from "../lib/graphql";
 
@@ -21,8 +21,10 @@ export function renderWithClient(ui: ReactNode) {
 
 /** Answer every GraphQL request with `handler(query, variables)` instead of a real server. */
 export function mockGraphQL(handler: (query: string, variables: Record<string, unknown>) => unknown) {
-  return vi
+  const spy = vi
     .spyOn(graphqlClient, "request")
     .mockImplementation((async (document: unknown, variables?: Record<string, unknown>) =>
       handler(String(document), variables ?? {})) as never);
+  // Typed as (query, variables) so tests can read what was sent.
+  return spy as unknown as MockInstance<(query: string, variables?: Record<string, unknown>) => Promise<unknown>>;
 }

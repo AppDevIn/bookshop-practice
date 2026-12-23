@@ -6,9 +6,11 @@ import type { Book } from "../../types";
 
 export type BookTableProps = {
   books: Book[];
+  /** Called with a book's id when its Restock button is clicked. */
+  onRestock?: (id: string) => void;
 };
 
-export function BookTable({ books }: BookTableProps) {
+export function BookTable({ books, onRestock }: BookTableProps) {
   const [text, setText] = useState("");
   const shown = books.filter((book) => book.title.toLowerCase().includes(text.toLowerCase()));
 
@@ -40,6 +42,11 @@ export function BookTable({ books }: BookTableProps) {
               <td className="right">{book.stock}</td>
               <td>
                 <StockBadge stock={book.stock} />
+                {book.stock === 0 && (
+                  <button type="button" onClick={() => onRestock?.(book.id)}>
+                    Restock
+                  </button>
+                )}
               </td>
             </tr>
           ))}

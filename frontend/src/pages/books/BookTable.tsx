@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { StockBadge } from "../../components/StockBadge";
 import { formatPrice } from "../../lib/format";
 import type { Book } from "../../types";
@@ -7,28 +9,40 @@ export type BookTableProps = {
 };
 
 export function BookTable({ books }: BookTableProps) {
+  const [text, setText] = useState("");
+  const shown = books.filter((book) => book.title.toLowerCase().includes(text.toLowerCase()));
+
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Title</th>
-          <th className="right">Price</th>
-          <th className="right">Stock</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        {books.map((book) => (
-          <tr key={book.id}>
-            <td>{book.title}</td>
-            <td className="right">{formatPrice(book.price)}</td>
-            <td className="right">{book.stock}</td>
-            <td>
-              <StockBadge stock={book.stock} />
-            </td>
+    <>
+      <input
+        type="search"
+        aria-label="Search"
+        placeholder="Search by title"
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+      />
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th className="right">Price</th>
+            <th className="right">Stock</th>
+            <th></th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {shown.map((book) => (
+            <tr key={book.id}>
+              <td>{book.title}</td>
+              <td className="right">{formatPrice(book.price)}</td>
+              <td className="right">{book.stock}</td>
+              <td>
+                <StockBadge stock={book.stock} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }

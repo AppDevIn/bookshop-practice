@@ -71,5 +71,21 @@ class Mutation:
         row["stock"] = stock
         return to_book(row)
 
+    @strawberry.mutation(description="Add a new book, with no copies in stock yet")
+    def add_book(self, title: str, price: float, author_id: strawberry.ID) -> Book:
+        if price < 0:
+            raise ValueError("Price can't be negative")
+        if data.find_author(author_id) is None:
+            raise ValueError(f"There is no author with id {author_id}")
+        row = {
+            "id": f"b{len(data.db['books']) + 1}",
+            "title": title,
+            "price": price,
+            "stock": 0,
+            "author_id": author_id,
+        }
+        data.db["books"].append(row)
+        return to_book(row)
+
 
 schema = strawberry.Schema(query=Query, mutation=Mutation)

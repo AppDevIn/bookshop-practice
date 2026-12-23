@@ -1,0 +1,11 @@
+body { font: 16px/1.5 -apple-system, system-ui, sans-serif; margin: 0; color: #16181d; background: #fff; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e5ea; }
+th { color: #5b6270; font-weight: 600; }
+.right { text-align: right; }
+.badge { font-size: 13px; padding: 2px 8px; border-radius: 999px; background: #fdecea; color: #b42318; }
+.toolbar { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+input[type="search"] { font-size: 16px; padding: 6px 10px; }
+button { font-size: 14px; padding: 4px 10px; }
+.error { color: #b42318; }

@@ -3,8 +3,8 @@ import { queryKeys } from "../../lib/queryKeys";
 import type { Book } from "../../types";
 
 export const BOOKS = /* GraphQL */ `
-  query Books {
-    books {
+  query Books($inStockOnly: Boolean) {
+    books(inStockOnly: $inStockOnly) {
       id
       title
       price
@@ -16,8 +16,8 @@ export const BOOKS = /* GraphQL */ `
   }
 `;
 
-/** Every book. */
-export function useBooks() {
-  const variables = {};
+/** Every book, or only the ones in stock. */
+export function useBooks(inStockOnly: boolean) {
+  const variables = { inStockOnly };
   return useGraphQLQuery<{ books: Book[] }>(queryKeys.books.list(variables), BOOKS, variables);
 }

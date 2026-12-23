@@ -29,6 +29,10 @@ class Book:
         author = data.find_author(self.author_id)
         return Author(id=author["id"], name=author["name"])
 
+    @strawberry.field(description="True when at least one copy is in stock")
+    def in_stock(self) -> bool:
+        return self.stock > 0
+
 
 def to_book(row: dict) -> Book:
     return Book(

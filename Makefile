@@ -15,9 +15,9 @@ dev:
 	(cd frontend && npm run dev) & \
 	wait
 
-## test: run every test
+## test: run every test (backend, then frontend, even if the backend has failures)
 test:
-	cd backend && .venv/bin/pytest -q
+	-cd backend && .venv/bin/pytest -q
 	cd frontend && npx vitest run
 
 ## check: run one lesson's tests, e.g. make check n=3

@@ -25,6 +25,7 @@ export function BookTable({ books }: BookTableProps) {
         <thead>
           <tr>
             <th>Title</th>
+            <th>Author</th>
             <th className="right">Price</th>
             <th className="right">Stock</th>
             <th></th>
@@ -34,6 +35,7 @@ export function BookTable({ books }: BookTableProps) {
           {shown.map((book) => (
             <tr key={book.id}>
               <td>{book.title}</td>
+              <td>{book.author.name}</td>
               <td className="right">{formatPrice(book.price)}</td>
               <td className="right">{book.stock}</td>
               <td>

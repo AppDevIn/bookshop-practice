@@ -9,6 +9,9 @@ export const BOOKS = /* GraphQL */ `
       title
       price
       stock
+      author {
+        name
+      }
     }
   }
 `;

@@ -5,4 +5,5 @@ export type Book = {
   title: string;
   price: number;
   stock: number;
+  author: { name: string };
 };

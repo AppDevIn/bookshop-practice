@@ -47,8 +47,11 @@ def to_book(row: dict) -> Book:
 @strawberry.type
 class Query:
     @strawberry.field(description="Every book in the shop")
-    def books(self) -> list[Book]:
-        return [to_book(row) for row in data.db["books"]]
+    def books(self, in_stock_only: bool = False) -> list[Book]:
+        rows = data.db["books"]
+        if in_stock_only:
+            rows = [row for row in rows if row["stock"] > 0]
+        return [to_book(row) for row in rows]
 
     @strawberry.field(description="One book, or null if there is no book with this id")
     def book(self, id: strawberry.ID) -> Book | None:
